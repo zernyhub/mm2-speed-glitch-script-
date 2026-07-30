@@ -1,0 +1,189 @@
+if game.CoreGui:FindFirstChild("SpeedGlich_GUI") then
+
+    return
+
+end
+
+local v = Instance.new("ScreenGui", game.CoreGui)
+v.Name = "SpeedGlich_GUI"
+local v2 = Instance.new("Frame", v)
+v2.Size = UDim2.new(0, 360, 0, 170)
+v2.Position = UDim2.new(0.5, -180, 0.5, -120)
+v2.BackgroundColor3 = Color3.fromRGB(25, 25, 25)
+v2.BackgroundTransparency = 0.7
+v2.Active = true
+v2.Draggable = true
+v2.BorderSizePixel = 2
+v2.BorderColor3 = Color3.fromRGB(255, 0, 0)
+local v3 = Instance.new("UICorner", v2)
+v3.CornerRadius = UDim.new(0, 12)
+local blurEffect = Instance.new("BlurEffect")
+blurEffect.Size = 20
+blurEffect.Parent = v2
+local v4 = Instance.new("TextLabel", v2)
+v4.Size = UDim2.new(1, 0, 0, 30)
+v4.BackgroundTransparency = 1
+v4.Text = "Speed Glich"
+v4.TextColor3 = Color3.fromRGB(0, 170, 255)
+v4.TextSize = 22
+v4.Font = Enum.Font.SourceSansBold
+
+spawn(function(...)
+    while true do
+
+        for v = 0, 1, 0.01 do
+            v4.TextColor3 = Color3.fromHSV(v, 1, 1)
+            wait(0.03)
+        end
+    end
+end)
+local v5 = Instance.new("TextButton", v2)
+v5.Size = UDim2.new(0, 160, 0, 40)
+v5.Position = UDim2.new(0, 20, 0, 50)
+v5.BackgroundColor3 = Color3.fromRGB(255, 0, 0)
+v5.Text = "Toggle: OFF"
+v5.TextColor3 = Color3.new(255, 255, 255)
+v5.Font = Enum.Font.GothamBold
+v5.TextSize = 17
+v5.BorderSizePixel = 2
+v5.BorderColor3 = Color3.fromRGB(255, 0, 0)
+local v6 = Instance.new("UICorner", v5)
+v6.CornerRadius = UDim.new(0, 20)
+local v7 = false
+v5.MouseButton1Click:Connect(function(...)
+    v7 = not v7
+
+    if v7 then
+
+        v5.Text = "Toggle: OFF"
+
+        if v7 then
+
+            v5.BackgroundColor3 = Color3.fromRGB(255, 0, 0)
+
+            return
+
+        end
+    end
+end)
+local v8 = Instance.new("TextButton", v)
+v8.Size = UDim2.new(0, 40, 0, 40)
+v8.Position = UDim2.new(0, 20, 0, 100)
+v8.BackgroundColor3 = Color3.fromRGB(0, 170, 255)
+v8.Text = "+"
+v8.TextColor3 = Color3.new(50, 50, 50)
+v8.Font = Enum.Font.GothamBold
+v8.TextSize = 24
+v8.BorderSizePixel = 2
+v8.BorderColor3 = Color3.fromRGB(255, 0, 0)
+v8.Active = true
+v8.Draggable = true
+local v9 = Instance.new("UICorner", v8)
+v9.CornerRadius = UDim.new(1, 0)
+local _upv0 = true
+v8.MouseButton1Click:Connect(function(...)
+    _upv0 = not _upv0
+    v2.Visible = _upv0
+
+    if _upv0 then
+
+        v8.Text = "+"
+
+        return
+
+    end
+end)
+local v10 = Instance.new("TextBox", v2)
+v10.Size = UDim2.new(0, 60, 0, 40)
+v10.Position = UDim2.new(0, 200, 0, 50)
+v10.BackgroundColor3 = Color3.fromRGB(35, 35, 35)
+v10.Text = "0"
+v10.TextColor3 = Color3.fromRGB(255, 255, 255)
+v10.TextSize = 18
+v10.Font = Enum.Font.Gotham
+v10.ClearTextOnFocus = true
+v10.BorderSizePixel = 0
+local v11 = Instance.new("UICorner", v10)
+v11.CornerRadius = UDim.new(0, 10)
+local v12 = Instance.new("Frame", v2)
+v12.Size = UDim2.new(0, 240, 0, 8)
+v12.Position = UDim2.new(0, 20, 0, 115)
+v12.BackgroundColor3 = Color3.fromRGB(255, 0, 0)
+v12.BorderSizePixel = 0
+local v13 = Instance.new("UICorner", v12)
+v13.CornerRadius = UDim.new(0, 4)
+local v14 = Instance.new("Frame", v12)
+v14.Size = UDim2.new(0, 12, 0, 20)
+v14.Position = UDim2.new(0, 0, 0, -6)
+v14.BackgroundColor3 = Color3.fromRGB(255, 0, 0)
+v14.BorderSizePixel = 0
+v14.Active = true
+v14.Draggable = true
+local v15 = Instance.new("UICorner", v14)
+v15.CornerRadius = UDim.new(0, 6)
+local v16 = Instance.new("TextLabel", v2)
+v16.Size = UDim2.new(0, 80, 0, 25)
+v16.Position = UDim2.new(0, 270, 0, 108)
+v16.BackgroundTransparency = 1
+v16.TextColor3 = Color3.new(1, 1, 1)
+v16.Font = Enum.Font.GothamSemibold
+v16.TextSize = 16
+v16.Text = "Valoare: 0"
+v14:GetPropertyChangedSignal("Position"):Connect(function(...)
+    local v = math.clamp(v14.Position.X.Offset, 0, v12.AbsoluteSize.X - v14.AbsoluteSize.X)
+    v14.Position = UDim2.new(0, v, 0, -6)
+    local v2 = math.floor(v / v12.AbsoluteSize.X - v14.AbsoluteSize.X * 200)
+    v16.Text = "Valoare: " .. v2
+    v10.Text = tostring(v2)
+end)
+v10.FocusLost:Connect(function(...)
+    local v = tonumber(v10.Text)
+
+    if v then
+        local v2 = math.clamp(v, 0, 200)
+        v10.Text = tostring(v2)
+        v14.Position = UDim2.new(0, math.floor(v12.AbsoluteSize.X - v14.AbsoluteSize.X * v2 / 200), 0, -6)
+        v16.Text = "Valoare: " .. tostring(v2)
+    else
+        v10.Text = "0"
+    end
+end)
+local v17 = Instance.new("TextLabel", v2)
+v17.Size = UDim2.new(1, 0, 0, 25)
+v17.Position = UDim2.new(0, 0, 1, -30)
+v17.BackgroundTransparency = 1
+v17.Text = "credit: x3fr (on YouTube)"
+v17.Font = Enum.Font.GothamBold
+v17.TextSize = 14
+
+spawn(function(...)
+    while true do
+
+        for v = 0, 1, 0.01 do
+            v17.TextColor3 = Color3.fromHSV(v, 1, 1)
+            wait(0.03)
+        end
+    end
+end)
+local RunService = game:GetService("RunService")
+RunService.RenderStepped:Connect(function(...)
+    local localPlayer = game.Players.LocalPlayer.Character
+
+    if localPlayer and localPlayer:FindFirstChild("Humanoid") and localPlayer:FindFirstChild("HumanoidRootPart") then
+        local v = localPlayer.Humanoid
+
+        if v7 then
+
+            if v:GetState() == Enum.HumanoidStateType.Freefall then
+                v.WalkSpeed = tonumber(v10.Text)
+            else
+                v.WalkSpeed = 16
+            end
+
+            return
+
+        end
+    end
+end)
+
+return
